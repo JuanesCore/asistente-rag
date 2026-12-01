@@ -6,8 +6,6 @@ Cada documento puede empezar con un bloque de metadatos (front matter):
     area: rrhh
     titulo: Política de vacaciones y permisos
     ---
-
-TODO etapa 4: leer_pdf.
 """
 from __future__ import annotations
 
@@ -39,9 +37,12 @@ def separar_front_matter(contenido: str) -> tuple[dict, str]:
     return metadata, partes[2].lstrip()
 
 
-def leer_pdf(ruta: Path) -> str:
-    """Extrae el texto de un PDF página por página."""
-    raise NotImplementedError("Etapa 4: leer_pdf")
+def leer_pdf(ruta: Path) -> str:  # ETAPA 4
+    """Extrae el texto de un PDF página por página (PDF digital, no escaneado)."""
+    from pypdf import PdfReader
+
+    paginas = [pagina.extract_text() or "" for pagina in PdfReader(str(ruta)).pages]
+    return "\n\n".join(paginas)
 
 
 def leer_archivo(ruta: Path) -> str:
