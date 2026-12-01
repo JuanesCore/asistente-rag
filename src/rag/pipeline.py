@@ -5,8 +5,6 @@ Flujo de una pregunta:
     pregunta ─► embedding ─► búsqueda en la base vectorial (top-k)
              ─► ¿hay contexto suficiente? ──no──► "no encuentro esa información"
              └─sí─► prompt = instrucciones + contexto + pregunta ─► LLM ─► respuesta con fuentes
-
-TODO etapa 4: indexar_fragmentos.
 """
 from __future__ import annotations
 
@@ -84,5 +82,14 @@ def indexar_documentos(store, documentos) -> int:
     return len(documentos)
 
 
-def indexar_fragmentos(store, documentos, tamano: int = 600, solapamiento: int = 100) -> int:
-    raise NotImplementedError("Etapa 4: indexar_fragmentos")
+def indexar_fragmentos(store, documentos, tamano: int = 600, solapamiento: int = 100) -> int:  # ETAPA 4
+    """Estrategia de la etapa 4: cada fragmento = un vector."""
+    from .chunking import fragmentar_documentos
+
+    fragmentos = fragmentar_documentos(documentos, tamano, solapamiento)
+    store.agregar(
+        ids=[f.id for f in fragmentos],
+        textos=[f.texto for f in fragmentos],
+        metadatas=[f.metadata for f in fragmentos],
+    )
+    return len(fragmentos)
